@@ -32,7 +32,7 @@ export default function Home() {
     <div className="flex flex-col items-center px-4 sm:px-0">
       <div className="hero-banner">
         <img
-          src="/assets/voteadmk.jpeg"
+          src="/assets/rptaiadmk.jpeg"
           alt="Election poster"
           className="hero-image"
         />
