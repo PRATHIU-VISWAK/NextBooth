@@ -2,11 +2,7 @@ import dbConnect from '../../../lib/mongodb';
 import VoterList from '../../../models/voterList';
 import { Long } from 'mongodb';
 
-const BOOTH_SETS = {
-  "100":   [191, 192, 195, 198, 199, 200, 201],
-  "100BC": [76, 77, 78, 193, 194, 196, 197],
-  "100D":  [82, 83],
-};
+import { BOOTH_SETS } from '../../../lib/booths';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -22,8 +18,8 @@ export default async function handler(req, res) {
 
     let query = {
       $or: [
-        { Phone: phoneLong },
-        { Govt_Phone: phoneLong }
+        { Phone: { $in: [phoneStr, phoneLong] } },
+        { Govt_Phone: { $in: [phoneStr, phoneLong] } }
       ]
     };
 

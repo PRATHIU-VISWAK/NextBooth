@@ -3,6 +3,7 @@ import { AppContext } from "./_app";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { DisplayCARD } from "../components/DisplayCARD";
+import BoothSelect from "../components/BoothSelect";
 
 export default function FetchFHNAME() {
   const { INPUT, setINPUT } = useContext(AppContext);
@@ -28,35 +29,10 @@ export default function FetchFHNAME() {
     <div className="search-page">
       <h1 className="search-page-title">Search by Relative's Name</h1>
 
-      <select
+      <BoothSelect
         value={selectedBooth}
         onChange={(e) => setSelectedBooth(e.target.value)}
-        className="booth-dropdown"
-      >
-        <option value="all">All Booths</option>
-        <optgroup label="── Wards ──" disabled />
-        <option value="100">Ward 100 & 100A</option>
-        <option value="100BC">Ward 100B & 100C</option>
-        <option value="100D">Ward 100D</option>
-
-        <optgroup label="── Individual Booth ──" disabled />
-        <option value="76">Booth 76</option>
-        <option value="77">Booth 77</option>
-        <option value="78">Booth 78</option>
-        <option value="82">Booth 82</option>
-        <option value="83">Booth 83</option>
-        <option value="191">Booth 191</option>
-        <option value="192">Booth 192</option>
-        <option value="193">Booth 193</option>
-        <option value="194">Booth 194</option>
-        <option value="195">Booth 195</option>
-        <option value="196">Booth 196</option>
-        <option value="197">Booth 197</option>
-        <option value="198">Booth 198</option>
-        <option value="199">Booth 199</option>
-        <option value="200">Booth 200</option>
-        <option value="201">Booth 201</option>
-      </select>
+      />
 
       <div className="search-input-wrap">
         <span className="search-input-icon">
